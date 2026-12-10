@@ -1,0 +1,47 @@
+calibration:
+  calibration_file: null          # Шлях до YAML/JSON із K та dist_coeffs; null = raw режим
+  alpha: 0.0                      # 0.0 = без чорних країв, 1.0 = зберегти всі пікселі
+  allow_uncalibrated: true
+
+quality_gate:
+  blur_threshold: 45.0            # Дисперсія Лапласіана нижче порога = критичне розмиття
+  low_contrast_std: 32.0          # STD яскравості нижче порога -> вмикаємо CLAHE
+  low_brightness_mean: 65.0       # Середня яскравість нижче порога (сутінки) -> вмикаємо CLAHE
+  high_brightness_mean: 205.0     # Пересвітлення -> адаптивна корекція
+  clahe_clip_limit: 2.5
+  clahe_tile_grid_size: [8, 8]
+  force_clahe: false
+  skip_critically_blurred: true
+
+odometry:
+  motion_model: "affine_partial"  # "affine_partial" (4 DoF) або "homography" (8 DoF)
+  max_features: 240
+  grid_rows: 4
+  grid_cols: 4
+  min_feature_distance: 15
+  shi_tomasi_quality: 0.01
+  replenish_threshold_ratio: 0.65
+  lk_win_size: [21, 21]
+  lk_max_level: 3
+  fb_error_threshold_px: 1.5      # Forward-backward перевірка трекінгу
+  ransac_reproj_threshold: 2.5
+  ransac_confidence: 0.99
+  ransac_max_iters: 2000
+  min_inliers: 12
+  min_inlier_ratio: 0.30
+  meters_per_pixel: 0.05          # Використовується, якщо altitude_m не задано
+  altitude_m: null                # Якщо задано + є K -> GSD = altitude_m / f_avg
+
+output:
+  save_video: true
+  render_hud: true
+  show_live: false                # Живе вікно перегляду HUD (можна увімкнути через --show)
+  window_name: "VO-GNSS-Guard Live HUD"
+  max_display_width: 1440         # Адаптивне масштабування вікна під екран без спотворень
+  max_display_height: 860
+  snapshot_interval: null         # Автозбереження HUD-кадру кожні N кадрів (null = вимкнено)
+  snapshot_on_events: false       # Автозбереження HUD при DEGRADED_BLUR / RANSAC_FAILED / LOW_FEATURES
+  snapshot_format: "png"          # "png" або "jpg"
+  output_dir: "outputs/run_default"
+  export_csv: true
+  export_json: true
